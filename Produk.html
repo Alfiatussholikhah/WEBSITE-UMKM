@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produk UMKM</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fffaf0;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #2e8b57;
+      padding: 1em;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5em 1em;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .navbar a:hover {
+      background-color: #3cb371;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .products {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 20px;
+      flex-wrap: wrap;
+    }
+
+    .product-card {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 20px;
+      width: 150px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .product-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .product-card p {
+      font-size: 14px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #2e8b57;
+      margin-top: 10px;
+    }
+
+    .buy-button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background-color: #2e8b57;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .buy-button:hover {
+      background-color: #3cb371;
+    }
+
+    /* Popup */
+    #popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      z-index: 999;
+      width: 300px;
+      text-align: center;
+    }
+
+    #popup input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    #popup button {
+      background-color: #2e8b57;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    #popup button:hover {
+      background-color: #3cb371;
+    }
+
+    #popup .close {
+      background-color: red;
+      margin-top: 10px;
+    }
+
+    /* Konfirmasi Pesanan */
+    #konfirmasi {
+      display: none;
+      margin: 20px auto;
+      max-width: 400px;
+      background: #e0ffe0;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeInSmooth {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="Index.html">Beranda</a></li>
+      <li><a href="Produk.html">Produk</a></li>
+      <li><a href="Tabel.html">Tabel</a></li>
+      <li><a href="galeri.html">Galeri</a></li>
+      <li><a href="validasi.html">Akun</a></li>
+      <li><a href="form.html">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <h1>Produk Unggulan</h1>
+
+  <div class="products">
+    <div class="product-card">
+      <img src="keripik.webp" alt="Keripik Pisang">
+      <h3>Keripik Pisang</h3>
+      <p>Keripik pisang manis dan gurih, cocok untuk cemilan keluarga.</p>
+      <div class="price">Rp10.000</div>
+      <button class="buy-button" onclick="openPopup('Keripik Pisang', 10000)">Beli Sekarang</button>
+    </div>
+
+    <div class="product-card">
+      <img src="sambal.jpg" alt="Sambal Roa">
+      <h3>Sambal Roa</h3>
+      <p>Sambal khas Manado yang pedas dan menggugah selera.</p>
+      <div class="price">Rp15.000</div>
+      <button class="buy-button" onclick="openPopup('Sambal Roa', 15000)">Beli Sekarang</button>
+    </div>
+
+    <div class="product-card">
+      <img src="kopi.jpg" alt="Kopi Gayo">
+      <h3>Kopi Gayo</h3>
+      <p>Kopi Arabika asli Aceh Gayo, aroma kuat dan rasa nikmat.</p>
+      <div class="price">Rp25.000</div>
+      <button class="buy-button" onclick="openPopup('Kopi Gayo', 25000)">Beli Sekarang</button>
+    </div>
+    <div class="product-card">
+      <img src="nasgor.jpg" alt="Nasi goreng">
+      <h3>Nasi goreng</h3>
+      <p>Makanan lezat dan harga dengan terjangkau.</p>
+      <div class="price">Rp12.000</div>
+      <button class="buy-button" onclick="openPopup('Nasgor', 12.000)">Beli Sekarang</button>
+    </div>
+  </div>
+
+  <div id="popup">
+    <h3 id="popup-title">Form Pemesanan</h3>
+    <input type="text" id="nama" placeholder="Nama Anda" required>
+    <input type="text" id="alamat" placeholder="Alamat Pengiriman" required>
+    <input type="number" id="jumlah" placeholder="Jumlah" min="1" required oninput="hitungTotal()">
+    <div id="total" style="margin: 10px 0; font-weight: bold;"></div>
+    <button onclick="kirimPesanan()">Kirim Pesanan</button><br>
+    <button class="close" onclick="closePopup()">Tutup</button>
+  </div>
+
+  <!-- Konfirmasi -->
+  <div id="konfirmasi">
+    <h3>Pesanan Berhasil!</h3>
+    <p id="ringkasan-pesanan"></p>
+  </div>
+
+  <script>
+    let hargaProduk = 0;
+    let namaProduk = "";
+
+    function openPopup(nama, harga) {
+      namaProduk = nama;
+      hargaProduk = harga;
+      document.getElementById('popup-title').innerText = 'Pesan: ' + nama;
+      document.getElementById('popup').style.display = 'block';
+      document.getElementById('jumlah').value = "";
+      document.getElementById('total').innerText = "";
+      document.getElementById('nama').value = "";
+      document.getElementById('alamat').value = "";
+      document.getElementById('konfirmasi').style.display = "none";
+    }
+
+    function closePopup() {
+      document.getElementById('popup').style.display = 'none';
+    }
+
+    function hitungTotal() {
+      const jumlah = parseInt(document.getElementById('jumlah').value);
+      if (!isNaN(jumlah)) {
+        const total = hargaProduk * jumlah;
+        document.getElementById('total').innerText = 'Total: Rp' + total.toLocaleString();
+      } else {
+        document.getElementById('total').innerText = '';
+      }
+    }
+
+    function kirimPesanan() {
+      const nama = document.getElementById('nama').value;
+      const alamat = document.getElementById('alamat').value;
+      const jumlah = parseInt(document.getElementById('jumlah').value);
+
+      if (!nama || !alamat || isNaN(jumlah) || jumlah <= 0) {
+        alert("Mohon lengkapi semua data dengan benar!");
+        return;
+      }
+
+      const total = hargaProduk * jumlah;
+
+      const ringkasan = `
+        Produk: <strong>${namaProduk}</strong><br>
+        Nama: ${nama}<br>
+        Alamat: ${alamat}<br>
+        Jumlah: ${jumlah}<br>
+        Total Harga: Rp${total.toLocaleString()}
+      `;
+
+      document.getElementById('popup').style.display = 'none';
+      document.getElementById('konfirmasi').style.display = 'block';
+      document.getElementById('ringkasan-pesanan').innerHTML = ringkasan;
+    }
+  </script>
+
+</body>
+</html>

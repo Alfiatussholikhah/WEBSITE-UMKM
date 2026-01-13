@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validasi</title>
+  
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #fffaf0;
+    color: #333;
+  }
+  .navbar {
+    background-color: #2e8b57;
+    padding: 1em;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+  }
+  .navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5em 1em;
+    border-radius: 5px;
+    transition: background 0.3s;
+  }
+  .navbar a:hover {
+    background-color: #3cb371;
+  }
+  main {
+    padding: 2em;
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+  .product-card {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 10px;
+    padding: 1em;
+    width: 200px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+  table {
+    width: 80%;
+    margin: auto;
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 12px;
+    border: 1px solid #aaa;
+    text-align: center;
+  }
+  .slider {
+    display: flex;
+    overflow: hidden;
+    max-width: 600px;
+    margin: auto;
+  }
+  .slide {
+    display: none;
+    width: 100%;
+  }
+  .slide.active {
+    display: block;
+  }
+  .form-group {
+    margin: 1em 0;
+  }
+  input[type="text"], input[type="password"], input[type="email"] {
+    width: 60%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  button {
+    padding: 10px 20px;
+    background: #2e8b57;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #3cb371;
+  }
+</style>
+
+</head>
+<body>
+  
+<nav class="navbar">
+  <ul>
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="produk.html">Produk</a></li>
+    <li><a href="tabel.html">Tabel</a></li>
+    <li><a href="slider.html">Galeri</a></li>
+    <li><a href="validasi.html">Akun</a></li>
+    <li><a href="form.html">Kontak</a></li>
+  </ul>
+</nav>
+
+  <main>
+    <h2>Login</h2>
+    <form onsubmit="return validatePassword()">
+      <div class="form-group">
+        <label>Password:</label><br>
+        <input type="password" id="password" required>
+      </div>
+      <button type="submit">Login</button>
+      <p id="error" style="color:red;"></p>
+    </form>
+    <script>
+      function validatePassword() {
+        const pw = document.getElementById('password').value;
+        const error = document.getElementById('error');
+        if (pw.length < 8 || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw)) {
+          error.textContent = "Password harus ≥8 karakter, ada huruf besar & angka.";
+          return false;
+        }
+        return true;
+      }
+    </script>
+    </main>
+</body>
+</html>
